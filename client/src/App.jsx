@@ -7,6 +7,8 @@ import ListingForm from './pages/ListingForm'
 import MyListings from './pages/MyListings'
 import MyBookings from './pages/MyBookings'
 import Requests from './pages/Requests'
+import LandlordInvoices from './pages/LandlordInvoices'
+import MyInvoices from './pages/MyInvoices'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import CompleteProfile from './pages/CompleteProfile'
@@ -31,10 +33,12 @@ export default function App() {
           <Route path='/listings/new' element={<ListingForm />} />
           <Route path='/listings/:id/edit' element={<ListingForm />} />
           <Route path='/requests' element={<Requests />} />
+          <Route path='/invoices' element={<LandlordInvoices />} />
         </Route>
 
         <Route element={<ProtectedRoute roles={['tenant']} />}>
           <Route path='/my-bookings' element={<MyBookings />} />
+          <Route path='/my-invoices' element={<MyInvoices />} />
         </Route>
       </Route>
 

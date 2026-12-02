@@ -20,6 +20,34 @@ function StatCard({ label, value, highlight = false }) {
 function countBy(items, key, values) {
   return Object.fromEntries(values.map((v) => [v, items.filter((i) => i[key] === v).length]))
 }
+function InvoiceSummary({ role }) {
+  const [invoices, setInvoices] = useState([])
+
+  useEffect(() => {
+    api(role === 'landlord' ? '/invoices/issued' : '/invoices/mine')
+      .then((data) => setInvoices(data.invoices))
+      .catch((err) => toast.error(errorMessage(err)))
+  }, [role])
+
+  const counts = countBy(invoices, 'status', ['due', 'overdue', 'paid'])
+
+  return (
+    <>
+      <h2 className='mt-8 font-heading text-xl font-semibold'>Rent invoices</h2>
+      <div className='mt-3 grid gap-4 sm:grid-cols-3'>
+        <StatCard label='Due' value={counts.due} />
+        <StatCard label='Overdue' value={counts.overdue} highlight={counts.overdue > 0} />
+        <StatCard label='Paid' value={counts.paid} />
+      </div>
+      <Link
+        to={role === 'landlord' ? '/invoices' : '/my-invoices'}
+        className='mt-3 inline-block font-semibold text-brand hover:underline'
+      >
+        {role === 'landlord' ? 'Manage invoices' : 'View my invoices'}
+      </Link>
+    </>
+  )
+}
 
 function LandlordDashboard() {
   const [listings, setListings] = useState([])
@@ -70,6 +98,7 @@ function LandlordDashboard() {
         <StatCard label='Rejected' value={byRequest.rejected} />
         <StatCard label='Cancelled' value={byRequest.cancelled} />
       </div>
+      <InvoiceSummary role='landlord' />
 
       <h2 className='mt-8 font-heading text-xl font-semibold'>Latest requests</h2>
       {requests.length === 0 ? (
@@ -126,6 +155,7 @@ function TenantDashboard() {
         <StatCard label='Rejected' value={counts.rejected} />
         <StatCard label='Cancelled' value={counts.cancelled} />
       </div>
+      <InvoiceSummary role='tenant' />
 
       <h2 className='mt-8 font-heading text-xl font-semibold'>Latest requests</h2>
       {bookings.length === 0 ? (
