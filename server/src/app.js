@@ -4,6 +4,7 @@ import helmet from "helmet"
 import authRoutes from "./routes/auth.routes.js"
 import listingRoutes from './routes/listing.routes.js'
 import bookingRoutes from './routes/booking.routes.js'
+import invoiceRoutes from './routes/invoice.routes.js'
 import { connectDB } from './config/db.js'
 
 const app = express()
@@ -26,6 +27,7 @@ app.use(async (req, res, next) => {
 
 app.use('/api/v1/listings', listingRoutes)
 app.use('/api/v1/bookings', bookingRoutes)
+app.use('/api/v1/invoices', invoiceRoutes)
 
 app.get("/api/v1/health", (req, res) => {
   res.json({ status: "ok", message: "RentAid API is running" })
