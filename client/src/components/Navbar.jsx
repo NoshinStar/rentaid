@@ -38,15 +38,18 @@ function ProfileMenu({ user, onLogout }) {
     }
   }, [open])
 
-  const menuLinks =
-    user.role === 'landlord'
-      ? [
+ const menuLinks =
+  user.role === 'landlord'
+    ? [
         { to: '/my-listings', label: 'My listings' },
         { to: '/listings/new', label: 'Add listing' },
         { to: '/requests', label: 'Booking requests' },
+        { to: '/invoices', label: 'Rent invoices' },
       ]
-      : [{ to: '/my-bookings', label: 'My bookings' }]
-
+    : [
+        { to: '/my-bookings', label: 'My bookings' },
+        { to: '/my-invoices', label: 'My invoices' },
+      ]
   return (
     <div className="relative" ref={ref}>
       <button
