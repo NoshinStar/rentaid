@@ -3,6 +3,8 @@ import PublicLayout from './layouts/PublicLayout'
 import Home from './pages/Home'
 import Listings from './pages/Listings'
 import ListingDetails from './pages/ListingDetails'
+import About from './pages/About'
+import HowItWorks from './pages/HowItWorks'
 import ListingForm from './pages/ListingForm'
 import MyListings from './pages/MyListings'
 import MyBookings from './pages/MyBookings'
@@ -23,6 +25,8 @@ export default function App() {
         <Route path='/' element={<Home />} />
         <Route path='/listings' element={<Listings />} />
         <Route path='/listings/:id' element={<ListingDetails />} />
+        <Route path='/how-it-works' element={<HowItWorks />} />
+        <Route path='/about' element={<About />} />
 
         <Route element={<ProtectedRoute />}>
           <Route path='/dashboard' element={<Dashboard />} />
