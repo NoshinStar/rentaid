@@ -94,7 +94,7 @@ export default function Login() {
         <div className="hidden text-white md:block">
           <h2 className="font-heading text-5xl leading-[1.1] font-semibold">
             Your next home,{" "}
-            <em className="text-[#FFC58A]">verified</em>.
+            <em className="text-[#FFC58A]">one sign-in away.</em>.
           </h2>
 
           <p className="mt-4 max-w-md text-lg text-white/90">
@@ -102,7 +102,7 @@ export default function Login() {
           </p>
 
           <ul className="mt-8 space-y-3 font-semibold">
-            <li>✓ Landlords checked by an admin</li>
+            <li>✓ Listings from local landlords</li>
             <li>✓ Digital rental agreements</li>
             <li>✓ Clear dispute resolution</li>
           </ul>
@@ -132,7 +132,7 @@ export default function Login() {
             </h1>
 
             <p className="mt-1 text-center text-ink/70">
-              Tenants, landlords and admins sign in here.
+              Tenants and landlords sign in here.
             </p>
 
             <label htmlFor="email" className={label}>
