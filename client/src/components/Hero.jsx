@@ -20,11 +20,11 @@ export default function Hero() {
       <div className="relative mx-auto w-full max-w-[1200px] px-6 py-20 text-white">
 
         <span className="inline-block rounded-full bg-[#FFF8EF] px-4 py-2 text-[13px] font-semibold text-[#824B39]">
-          Verified rentals · Chattogram
+        Rentals in Chattogram
         </span>
 
         <h1 className="my-5 max-w-[700px] font-heading text-5xl leading-[1.1] font-semibold md:text-[64px]">
-          Find a verified home in{' '}
+          Find your next home in{' '}
           <em className="text-[#FFC58A]">Chattogram</em>
         </h1>
 
@@ -52,9 +52,9 @@ export default function Hero() {
         </div>
 
         <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm font-semibold text-white">
-          <li>✓ Verified landlords</li>
+          <li>✓Clear listings</li>
           <li>✓ Digital agreements</li>
-          <li>✓ Rent reminders</li>
+          <li>✓  Simple rent records</li>
         </ul>
 
       </div>

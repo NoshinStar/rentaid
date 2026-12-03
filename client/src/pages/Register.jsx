@@ -353,7 +353,7 @@ export default function Register() {
               </h3>
 
               <p className="mt-1 text-white/90">
-                Find verified rentals, request a booking and keep your agreement and rent records in one place.
+               Find rentals, send a request and keep your agreement and rent records in one place.
               </p>
             </div>
 
@@ -363,7 +363,7 @@ export default function Register() {
               </h3>
 
               <p className="mt-1 text-white/90">
-                Get verified, list your property and manage requests and tenants with clear records.
+                List your property and manage requests and tenants with clear records.
               </p>
             </div>
           </div>
